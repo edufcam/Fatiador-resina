@@ -1,3 +1,3 @@
-- Salvar arquivo para a impressora agora gera sempre um único arquivo .ctb (antes era fácil cair no formato ZIP, que vem com várias imagens PNG)
-- O nome do arquivo sempre termina em .ctb, mesmo que você digite outra extensão
-- O formato ZIP do ChituBox ficou num botão separado: Salvar em ZIP (avançado)
+- Corrigido: a Saturn 2 mostrava 'Unknown file format' e ficava sem imagem de prévia nos arquivos .ctb
+- A prévia agora usa exatamente os mesmos códigos do ChituBox
+- Salvar arquivo para a impressora gera sempre um único arquivo .ctb; o ZIP ficou num botão separado (avançado)

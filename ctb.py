@@ -85,7 +85,8 @@ def rle_decodificar(b, total):
 
 
 def previa_codificar(rgb):
-    """(h, w, 3) uint8 -> prévia RLE de 16 bits (RGB 5-5-5; bit 0x20 = corrida de até 4096)."""
+    """(h, w, 3) uint8 -> prévia RLE de 16 bits (RGB 5-5-5; bit 0x20 = corrida).
+    Corrida máxima de 4095, igual ao ChituBox: 4096 vira 0x3FFF, que a tela da Saturn 2 não entende."""
     rgb = np.asarray(rgb, np.uint8)
     v = (((rgb[..., 0].astype(np.uint16) >> 3) << 11) | ((rgb[..., 1].astype(np.uint16) >> 3) << 6)
          | (rgb[..., 2].astype(np.uint16) >> 3)).ravel()
@@ -96,7 +97,7 @@ def previa_codificar(rgb):
     for s, t in zip(ini, tam):
         cor = int(v[s])
         while t > 0:
-            r = min(t, 4096)
+            r = min(t, 4095)
             out += [cor | 0x20, (r - 1) | 0x3000] if r > 1 else [cor]
             t -= r
     return np.array(out, "<u2").tobytes()
